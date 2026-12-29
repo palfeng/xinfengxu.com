@@ -11,7 +11,7 @@
     root.dataset.lang = lang;
     root.lang = isEN() ? "en" : "zh-CN";
     document.title = isCV ? local("徐新枫 | 学术简历", "Xinfeng Xu | Short CV") :
-      local("徐新枫 Xinfeng Xu | 浙江大学天文研究所", "Xinfeng Xu | Astronomy at Zhejiang University");
+      local("徐新枫 Xinfeng Xu | 浙江大学天文学系", "Xinfeng Xu | Department of Astronomy, Zhejiang University");
     for (const [attr, key] of [["aria-label", "label"], ["alt", "alt"], ["href", "href"]]) {
       all("[data-en-" + key + "]").forEach(element => {
         const zh = "zh-" + key;
@@ -29,7 +29,7 @@
   one(".lang").addEventListener("click", () => {
     // Preserve the part being read, even when translations above it wrap differently.
     const focusLine = Math.min(innerHeight * .28, 155);
-    const anchors = all("section[id], .questions details, .programs, .lab-grid, .measurement, #course, #projects, .work-grid article, #join, .directions article, .tools, #contact");
+    const anchors = all("section[id], .questions details, .programs, .lab-grid, .measurement, #projects, .work-grid article, #join, .directions li, .tools, #contact");
     const anchor = anchors.reverse().find(node => {
       const rect = node.getBoundingClientRect();
       return rect.height > 0 && rect.top <= focusLine && rect.bottom >= 0;
@@ -52,6 +52,12 @@
   all('a[href^="https://"], a[href^="http://"]').forEach(a => {
     a.target = "_blank";
     a.rel = "noopener noreferrer";
+  });
+  one(".write-mail").addEventListener("click", () => {
+    const link = document.createElement("a");
+    const name = ["xinfeng", "xu"].join(".");
+    link.href = "mailto:" + name + "@" + ["zju", "edu", "cn"].join(".");
+    link.click();
   });
   if (isCV) {
     one("#print").addEventListener("click", () => window.print());
@@ -136,39 +142,142 @@
     }
   });
 
+  const svs = "https://science.nasa.gov/svs/messier-82-cigar-galaxy-in-multiple-wavelengths/";
+  const paper = "https://doi.org/10.3847/2041-8213/ae4508";
+  const bands = {
+    combined: {
+      file: "1280", frame: "webb", url: "https://esawebb.org/images/weic2612a/",
+      title: ["Webb + Hubble", "Webb + Hubble"],
+      note: ["韦布的近红外图叠加哈勃 658 nm 窄带观测。橙红色细丝勾勒出尘埃，金黄色细丝来自电离气体。",
+        "Hubble’s 658 nm image adds gold filaments of ionized gas to the orange strands of dust seen by Webb in the near infrared."]
+    },
+    webb: {
+      file: "webb", frame: "webb", url: "https://esawebb.org/images/weic2612b/",
+      title: ["Webb 近红外", "Webb near-IR"],
+      note: ["NIRCam 的 1.15、2.00、3.35、4.44 μm 图像。星盘里有密集的恒星，盘外的橙色细丝主要来自多环芳烃的辐射。",
+        "NIRCam at 1.15, 2.00, 3.35 and 4.44 μm reveals stars in the disk and orange filaments rich in small carbon molecules called PAHs."]
+    },
+    optical: {
+      file: "hubble", frame: "svs", url: svs,
+      title: ["Hubble 可见光", "Hubble optical"],
+      note: ["哈勃在 435、555、658 和 814 nm 的观测。蓝白色星光间穿插着暗色尘埃带，发光的氢气在星盘两侧伸展。",
+        "Hubble at 435, 555, 658 and 814 nm shows starlight crossed by dark dust lanes. Glowing hydrogen outlines plumes on either side of the disk."]
+    },
+    infrared: {
+      file: "spitzer", frame: "svs", url: svs,
+      title: ["Spitzer 红外", "Spitzer infrared"],
+      note: ["在 3.6 至 8 μm 波段，恒星聚集的星盘呈蓝色。红色主要来自多环芳烃，显出随风延伸的尘埃。",
+        "In this 3.6–8 μm view, stars trace the blue disk. Red light from polycyclic aromatic hydrocarbons (PAHs) reveals dust carried by the wind."]
+    },
+    xray: {
+      file: "chandra", frame: "svs", url: svs,
+      title: ["Chandra X 射线", "Chandra X-ray"],
+      note: ["弥散的 X 射线来自数百万度的热气体。红、绿、蓝分别代表能量从低到高的 X 射线，亮点则是单个 X 射线源。",
+        "Diffuse X-rays trace gas heated to millions of degrees. Red, green and blue represent increasing X-ray energies. Bright points are individual X-ray sources."]
+    },
+    co: {
+      file: "co", frame: "map", tag: "CO (1–0)", url: paper,
+      title: ["CO 分子气体", "CO (1–0)"],
+      note: ["NOEMA 和 IRAM 30 米望远镜测到的一氧化碳 CO(1–0) 谱线，波长约 2.6 mm。冷分子氢很难直接看到，CO 能帮我们找到它。",
+        "NOEMA and the IRAM 30 m telescope mapped the CO(1–0) line at 2.6 mm. Carbon monoxide traces cold molecular hydrogen, which is difficult to see directly."]
+    },
+    ha: {
+      file: "ha", frame: "map", tag: "Hα", url: paper,
+      title: ["Hubble Hα", "Hubble Hα"],
+      note: ["哈勃记录的氢原子 Hα 谱线（656.3 nm）勾勒出约一万度的电离气体。亮丝之间的暗带有些是尘埃遮挡造成的。",
+        "Hubble’s Hα map isolates light from hydrogen at 656.3 nm, tracing ionized gas at about 10,000 K. Dust obscures parts of the disk."]
+    },
+    pah: {
+      file: "pah", frame: "map", tag: "8 μm", url: paper,
+      title: ["Spitzer 8 μm", "Spitzer 8 μm"],
+      note: ["Spitzer 的 8 μm 波段主要记录多环芳烃在 7.7 μm 附近发出的光。星盘上方，尘埃一直延伸到很远的地方。",
+        "Spitzer’s 8 μm band is dominated by the 7.7 μm emission of polycyclic aromatic hydrocarbons. It traces dust far above the disk."]
+    },
+    hot: {
+      file: "hot", frame: "map", tag: "0.5–7 keV", url: paper,
+      title: ["弥散 X 射线", "Diffuse X-rays"],
+      note: ["扣除点源后，Chandra 的 0.5–7 keV 图像显出约千万度的热气体。它在星盘两侧形成比尘埃更平滑的结构。",
+        "After removal of point sources, Chandra’s 0.5–7 keV map reveals gas at roughly ten million degrees. The hot wind looks smoother than the dust."]
+    }
+  };
   const slider = one("#reveal");
+  const menus = all(".pickers select");
+  const pair = ["combined", "xray"];
+  const layers = all(".layer img");
+  const notes = all(".bands > div");
   function compare(value) {
     slider.value = value;
     one(".compare").style.setProperty("--split", value + "%");
+    one(".compare").classList.toggle("single", value === 0 || value === 100);
     const mode = value === 100 || value === 0 ? value : 50;
     all("[data-reveal]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.reveal === mode));
-    slider.setAttribute("aria-valuetext", "Webb " + value + "% / Webb + Hubble " + (100 - value) + "%");
+    const names = pair.map(id => local(...bands[id].title));
+    slider.setAttribute("aria-valuetext", names[0] + " " + value + "% / " + names[1] + " " + (100 - value) + "%");
   }
+  function showPair() {
+    pair.forEach((id, i) => {
+      const band = bands[id];
+      const label = local(...band.title);
+      menus[i].value = id;
+      const file = "assets/images/m82-" + band.file + ".webp";
+      if (layers[i].getAttribute("src") !== file) layers[i].src = file;
+      layers[i].className = band.frame;
+      layers[i].alt = "M82 · " + label;
+      const tag = layers[i].nextElementSibling;
+      tag.hidden = !band.tag;
+      tag.textContent = band.tag || "";
+      const source = one("a", notes[i]);
+      const expand = one("button", notes[i]);
+      source.hidden = !!band.tag;
+      expand.hidden = !band.tag;
+      if (band.tag) {
+        source.removeAttribute("href");
+        one("span", expand).textContent = label;
+        expand.title = local("放大", "Enlarge ") + label;
+      } else {
+        source.textContent = label;
+        source.href = band.url;
+      }
+      one("dd", notes[i]).textContent = local(...band.note);
+    });
+    one("#contours").hidden = !pair.some(id => bands[id].tag);
+    compare(+slider.value);
+  }
+  function fillOptions() {
+    menus.forEach(menu => {
+      const photos = document.createElement("optgroup");
+      photos.label = local("望远镜彩色影像", "Telescope images");
+      const maps = document.createElement("optgroup");
+      maps.label = local("论文图 · Lopez 等 (2026)", "Maps · Lopez et al. (2026)");
+      Object.entries(bands).forEach(([id, band]) => {
+        const group = band.tag ? maps : photos;
+        group.append(new Option(local(...band.title), id));
+      });
+      menu.replaceChildren(photos, maps);
+    });
+    showPair();
+  }
+  menus.forEach((menu, i) => menu.addEventListener("change", () => {
+    if (menu.value === pair[1 - i]) pair[1 - i] = pair[i];
+    pair[i] = menu.value;
+    // A new selection must be visible even if that side was almost completely hidden.
+    const share = i === 0 ? +slider.value : 100 - slider.value;
+    if (share < 25) slider.value = "50";
+    showPair();
+  }));
   all("[data-reveal]").forEach(b => b.addEventListener("click", () => compare(+b.dataset.reveal)));
   slider.addEventListener("input", () => compare(+slider.value));
-  compare(+slider.value);
+  document.addEventListener("languagechange", fillOptions);
+  fillOptions();
 
   all('[role="tablist"]').forEach(list => {
     const tabs = all('[role="tab"]', list);
-    const isLab = list.classList.contains("lab-switch");
-    function activate(index, save = true) {
+    function activate(index) {
       tabs.forEach((tab, i) => {
         tab.tabIndex = i === index ? 0 : -1;
         tab.setAttribute("aria-selected", i === index);
         document.getElementById(tab.getAttribute("aria-controls")).hidden = i !== index;
       });
-      if (isLab && save) {
-        const tabHash = "#" + tabs[index].id;
-        try { history.replaceState(null, "", tabHash); } catch {}
-      }
-    }
-    if (isLab) {
-      function syncTab() {
-        const index = tabs.findIndex(tab => "#" + tab.id === location.hash);
-        if (index >= 0) activate(index, false);
-      }
-      syncTab();
-      addEventListener("hashchange", syncTab);
     }
     tabs.forEach((tab, i) => {
       tab.addEventListener("click", () => activate(i));
@@ -184,53 +293,6 @@
     });
   });
 
-  // Replot only the two measured S4 centroids from Xu et al. (2020), Table 1.
-  const v2011 = -19500;
-  const v2017 = -21050;
-  const trial = one("#delta");
-  const velocity = one(".velocity");
-  const position = v => (v + 22000) / 4000 * 100 + "%";
-  velocity.style.setProperty("--first", position(v2011));
-  velocity.style.setProperty("--second", position(v2017));
-  function shift(value) {
-    const separation = Math.abs(v2011 + value - v2017);
-    trial.value = value;
-    velocity.style.setProperty("--trial", position(v2011 + value));
-    velocity.classList.toggle("aligned", separation === 0);
-    const signed = value.toLocaleString("en-US").replace("-", "−") + " km/s";
-    one("#shift-readout").textContent = signed;
-    trial.setAttribute("aria-valuetext", signed);
-    one("#separation").textContent = separation === 0 ? local("0 · 已对齐", "0 · Aligned") :
-      separation.toLocaleString("en-US") + " km/s";
-  }
-  trial.addEventListener("input", () => shift(+trial.value));
-  one("#align").addEventListener("click", () => shift(v2017 - v2011));
-  one("#restart").addEventListener("click", () => shift(0));
-  document.addEventListener("languagechange", () => shift(+trial.value));
-  shift(+trial.value);
-
-  one("#copy").addEventListener("click", async e => {
-    const button = e.currentTarget;
-    const email = one(".email a").getAttribute("href").slice(7);
-    const status = one("#status");
-    try {
-      await navigator.clipboard.writeText(email);
-      putIcon(one("i", button), "Check");
-      status.textContent = local("邮箱已复制", "Email copied");
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(one(".email a"));
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = local("邮箱地址已选中", "Email address selected");
-    }
-    setTimeout(() => {
-      putIcon(one("i", button), "Copy");
-      status.textContent = "";
-    }, 2600);
-  });
-
   const m82source = "NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester). Image processing: A. Pagan (STScI).";
   const m82paper = "Xu, Heckman, Yoshida, Henry & Ohyama (2023). What Are the Radial Distributions of Density, Outflow Rates, and Cloud Structures in the M82 Wind? ApJ 956, 142.";
   const collection = [
@@ -242,12 +304,20 @@
       "红色的多环芳烃辐射勾勒出星系中心的风。韦布 NIRCam：1.64、2.50、3.35 μm。",
       "Red emission from polycyclic aromatic hydrocarbons traces the wind in the heart of M82. Webb NIRCam: 1.64, 2.50 and 3.35 μm.",
       "NASA, ESA, CSA, STScI, A. Bolatto (UMD)", "weic2410b"],
-    ["smacs-0723", "SMACS 0723 · 韦伯深场", "SMACS 0723 · Webb’s First Deep Field",
-      "前景星系团的引力把背景星系的像拉成细长的弧。韦布 NIRCam：0.90、1.50、2.00、2.77、3.56、4.44 μm。",
-      "The cluster’s gravity stretches the images of background galaxies into thin arcs. Webb NIRCam: 0.90, 1.50, 2.00, 2.77, 3.56 and 4.44 μm.",
-      "NASA, ESA, CSA, and STScI", "weic2209a"]
+    ["macs0308", "MACS J0308.9+2645 · 引力透镜", "MACS J0308.9+2645 · Gravitational lens",
+      "星系团的引力把背景星系的光弯折成弧。更远处的 Cosmic Spear，正是借助这座天然望远镜才显出星团的细节。",
+      "The cluster bends light from background galaxies into arcs. This natural telescope lets us see young star clusters in a much more distant galaxy, the Cosmic Spear.",
+      "JWST/NIRCam · NASA, ESA, CSA, PI: S. Fujimoto. Image processing: Gavin Farley.", "https://aasnova.org/2026/01/08/aas-247-day-3/"]
   ];
   const charts = {
+    phases: ["m82-phases", "M82 · 尘埃与气体", "M82 · Dust and gas",
+      "左上：8 μm 尘埃辐射。右上：CO 示踪冷分子气体。左下：Hα 示踪暖电离气体。右下：X 射线示踪热气体。白色轮廓来自韦布的 7.7 μm 观测。",
+      "Clockwise from upper left: dust at 8 μm, cold molecular gas traced by CO, hot gas in X-rays, and warm ionized gas in Hα. White contours trace the 7.7 μm Webb image.",
+      "S. Lopez et al. (2026), ApJL 999, L7, Fig. 2.", "2041-8213/ae4508"],
+    spear: ["cosmic-spear", "Cosmic Spear · 年轻星团", "Cosmic Spear · Young star clusters",
+      "左图是 MACS J0308 天区，右下方黄框标出 Cosmic Spear。右上放大图中，编号 3a、3b 和 3c 是同一个星团被引力透镜放大的三个像。左图颜色来自 NIRCam 的 0.90、1.15、1.50、2.00、2.77 和 3.56 μm 波段。",
+      "The lower-right yellow box in the left panel marks the Cosmic Spear. In the upper-right enlargement, 3a, 3b and 3c are images of a single cluster of stars. The field combines NIRCam bands at 0.90, 1.15, 1.50, 2.00, 2.77 and 3.56 μm.",
+      "JWST/NIRCam · X. Xu & VENUS · Abdurro’uf et al. (2026). Fig. 1.", "aeab99"],
     density: ["density", "M82 · 电子密度", "M82 · Electron density",
       "横轴是离中心的距离。灰色是测量点，向下的箭头代表上限，红线是分箱结果，蓝色虚线是幂律拟合。",
       "Distance increases to the right. Gray symbols are measurements and downward arrows are upper limits. Red shows the binned profile; the blue dashed line is a power-law fit.",
@@ -259,11 +329,11 @@
     escape: ["lyc-escape", "电离光子如何逃出星系？", "How does ionizing light escape?",
       "从中央的年轻星团向外看：红褐色的气体云之间有空隙。黄色波浪箭头代表逃逸的电离光子，橙色箭头代表星团风。",
       "Start at the young cluster in the middle. Yellow wavy arrows show ionizing photons escaping between the reddish clouds. Orange arrows trace the cluster wind.",
-      "Pascale, Dai, McKee & Tsang (2023). ApJ 957, 77. Fig. 1.", "acf75c"],
+      "Pascale, Dai, McKee & Tsang (2023). ApJ 957, 77.", "acf75c"],
     mg: ["mgii", "Mg II · 两条谱线", "Mg II · A pair of lines",
       "每个小图是一个星系。蓝色与红色虚线分别标出镁离子 2796 和 2803 埃两条谱线的零速度位置。",
       "One galaxy per panel. Blue and red dashed lines mark zero velocity for the Mg II lines at 2796 and 2803 angstroms.",
-      "Xu et al. (2023). The Low-redshift Lyman Continuum Survey: Optically Thin and Thick Mg II Lines as Probes of Lyman Continuum Escape. ApJ 943, 94. Fig. 1.", "aca89a"],
+      "Xu et al. (2023). The Low-redshift Lyman Continuum Survey: Optically Thin and Thick Mg II Lines as Probes of Lyman Continuum Escape. ApJ 943, 94.", "aca89a"],
     baccus: ["baccus-fig1", "Caroline J. Baccus · JWST/NIRSpec", "Caroline J. Baccus · JWST/NIRSpec",
       "右图是红移 4.626 的一个例子。绿色窄线与蓝色宽线叠加，得到红色的总拟合曲线。",
       "An example at redshift 4.626. On the right the green narrow and blue broad components add up to the total fit in red.",
@@ -335,32 +405,62 @@
     zoom(false);
   }
   all("[data-panel]").forEach(b => b.addEventListener("click", () => choosePanel(b.dataset.panel)));
-  function showViewer(key, chart = false) {
+  const mapControl = one(".map-control");
+  function chooseMap(key) {
+    const band = bands[key];
+    const [file, cn, en, zh, english] = charts.phases;
+    const img = one("img", imagePane);
+    img.src = "assets/images/" + (band ? "m82-" + band.file : file) + ".webp";
+    img.alt = band ? local(...band.note) : local(zh, english);
+    one("#view-title").textContent = band ? "M82 · " + local(...band.title) : local(cn, en);
+    one(".view-bottom p").textContent = img.alt;
+    one(".view-bottom").scrollTop = 0;
+    all("[data-map]", mapControl).forEach(b => b.setAttribute("aria-pressed", b.dataset.map === key));
+    imagePane.classList.toggle("chart", !band);
+    zoom(false);
+  }
+  all("[data-map]", mapControl).forEach(button => {
+    button.addEventListener("click", () => chooseMap(button.dataset.map));
+  });
+  notes.forEach((note, i) => {
+    one("button", note).addEventListener("click", () => showViewer("phases", true, pair[i]));
+  });
+  function showViewer(key, chart = false, map = "phases") {
     currentPhoto = chart ? null : Number(key);
     const [file, cn, en, hintZh, hintEn, credit, source] = chart ? charts[key] : collection[key];
     const img = one("img", imagePane);
     studentKey = Object.hasOwn(panelNotes, key) ? key : null;
     panelControl.hidden = !studentKey;
+    mapControl.hidden = key !== "phases";
     if (studentKey) {
       choosePanel("both");
     } else {
       img.classList.remove("wide-chart", "half-chart");
-      img.src = "assets/images/" + file + ".webp";
-      img.alt = local(hintZh, hintEn);
+      if (key !== "phases") {
+        img.src = "assets/images/" + file + ".webp";
+        img.alt = local(hintZh, hintEn);
+      }
     }
     one("#view-title").textContent = local(cn, en);
     one(".view-bottom p").textContent = img.alt;
-    const doi = "10.3847/1538-4357/" + source;
+    const externalPhoto = source.startsWith("https://");
+    const doi = chart ? "10.3847/" + (source.includes("/") ? source : "1538-4357/" + source) : null;
     const ref = chart ? creditLink("https://doi.org/" + doi, doi) :
-      creditLink("https://esawebb.org/images/" + source + "/", "ESA/Webb");
-    one(".view-bottom small").replaceChildren(credit + " ", ref, " · ",
-      creditLink("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"));
+      externalPhoto ? creditLink(source, "AAS Nova") :
+        creditLink("https://esawebb.org/images/" + source + "/", "ESA/Webb");
+    const credits = one(".view-bottom small");
+    credits.replaceChildren(credit + " ", ref);
+    if (!externalPhoto) credits.append(" · ", creditLink("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"));
     if (key === "escape") {
-      one(".view-bottom small").append(" · ", creditLink("https://arxiv.org/pdf/2507.01312#page=4", "Xu et al. (2025), HWO Fig. 2"));
+      one(".view-bottom small").append(" · ", creditLink("https://arxiv.org/pdf/2507.01312#page=4", "Xu et al. (2025), HWO"));
     }
     one(".gallery-controls", dialog).hidden = chart;
-    imagePane.classList.toggle("chart", chart && key !== "escape");
-    zoom(false);
+    if (key === "phases") {
+      chooseMap(map);
+    } else {
+      imagePane.classList.toggle("chart", chart && key !== "escape");
+      zoom(false);
+    }
     if (!dialog.open) dialog.showModal();
   }
   function advance(delta) {
