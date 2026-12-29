@@ -45,7 +45,7 @@ html[data-lang="en"] h2 { font-size: 56px; line-height: 1.1; }
 }
 .mast-inner { height: var(--mast); justify-content: space-between; gap: 30px; }
 #mast.scrolled, #mast.menu-open { background: rgb(11 12 15 / .965); box-shadow: 0 1px 0 #ffffff1f; }
-.brand { gap: 12px; font: 500 27px/1 var(--serif); white-space: nowrap; }
+.brand { gap: 12px; font: 500 31px/1 var(--serif); white-space: nowrap; }
 .brand img { width: 41px; height: auto; }
 #navigation { gap: 37px; font-size: 15px; }
 #navigation a { position: relative; padding-block: 10px; color: #f3f1ee; }
@@ -74,12 +74,11 @@ html[data-lang="en"] h2 { font-size: 56px; line-height: 1.1; }
 .kicker, .eyebrow { gap: 14px; font: 500 15px/1.5 var(--sans); }
 .kicker::before, .eyebrow::before { content: ""; width: 34px; height: 1px; flex: none; background: currentColor; }
 .kicker, .dark .eyebrow { color: var(--peach); }
-h1 { font-size: 108px; line-height: 1.15; margin-block: 20px 16px; font-weight: 500; color: #fffcf6; }
-html[data-lang="en"] h1 { font-size: 92px; line-height: 1.05; }
-.position { font: 500 22px/1.5 var(--sans); }
-html[data-lang="en"] .position { font-size: 20px; }
-.lead { color: #e1deda; font: 400 19px/1.85 var(--sans); margin-top: 19px; max-width: 22.1em; text-wrap: balance; }
-.lead [data-zh] > span { display: inline-block; max-width: 100%; }
+.kicker { font-size: 17px; }
+.kicker strong { font: 600 25px/1.3 var(--serif); }
+h1 { font-size: 64px; line-height: 1.18; margin-block: 20px 16px; font-weight: 500; color: #fffcf6; }
+html[data-lang="en"] h1 { font-size: 61px; max-width: 8.5em; text-wrap: balance; }
+.lead { color: #e1deda; font: 400 19px/1.85 var(--sans); margin-top: 19px; max-width: 21em; text-wrap: balance; }
 html[data-lang="en"] .lead { line-height: 1.65; max-width: 25em; }
 .actions { gap: 15px; flex-wrap: wrap; margin-top: 36px; }
 .button { gap: 12px; font: 500 16px/1 var(--sans); min-height: 52px; padding: 0 24px; border-radius: 3px; justify-content: center; border: 1px solid transparent; transition: color .2s, background-color .2s, border-color .2s; }
@@ -102,7 +101,7 @@ html[data-lang="en"] .lead { line-height: 1.65; max-width: 25em; }
 .gallery-title strong { font-weight: 500; gap: 10px; justify-content: end; }
 .gallery-title strong i { width: 14px; }
 .chapter { padding-block: 100px 108px; }
-#research { padding-top: 78px; }
+#research { padding-top: 47px; }
 .eyebrow { color: var(--accent); margin-bottom: 19px; }
 .chapter-head { margin-bottom: 48px; }
 .text-link { gap: 9px; font-size: 16px; border-bottom: 1px solid; padding: 2px 0 4px; margin-bottom: 5px; flex: none; }
@@ -283,8 +282,6 @@ body:has(.viewer[open]) { overflow: hidden; }
 .view-image.zoomed.chart img { min-width: max(130%, 920px); }
 @media (min-width: 1590px) {
   :root { --mast: 96px; }
-  h1 { font-size: 124px; }
-  html[data-lang="en"] h1 { font-size: 103px; }
   .lead { font-size: 21px; }
   #navigation { font-size: 17px; gap: 44px; }
 }
@@ -292,10 +289,9 @@ body:has(.viewer[open]) { overflow: hidden; }
   :root { --wrap: 86%; }
   #navigation { gap: 23px; }
   .mast-actions { gap: 18px; }
-  .brand { font-size: 24px; }
+  .brand { font-size: 27px; }
   .intro { width: 49%; }
-  h1 { font-size: 94px; }
-  html[data-lang="en"] h1 { font-size: 78px; }
+  h1, html[data-lang="en"] h1 { font-size: 58px; }
   .lead { font-size: 18px; }
   summary h3 { font-size: 23px; }
   .science { grid-template-columns: 40fr 55fr; gap: 5%; }
@@ -320,14 +316,13 @@ body:has(.viewer[open]) { overflow: hidden; }
   .hero { max-height: 840px; min-height: 660px; }
   .slide { left: 71%; width: 116%; }
   .sky::after { background: linear-gradient(90deg, #09090b 0%, #09090b 13.5%, #09090b9e 39%, transparent 70%), linear-gradient(180deg, #09090b88, transparent 29%, transparent 72%, #09090bdb); }
-  html[data-lang="en"] h1 { font-size: 67px; }
-  .position, html[data-lang="en"] .position { font-size: 18px; }
+  h1, html[data-lang="en"] h1 { font-size: 52px; }
   .intro { width: 55%; }
   .button { padding: 0 18px; font-size: 15px; gap: 10px; }
   .actions { gap: 11px; }
-  .kicker { font-size: 14px; gap: 10px; }
+  .kicker { font-size: 15px; gap: 10px; }
+  .kicker strong { font-size: 23px; }
   .chapter { padding-block: 74px; }
-  #research { padding-top: 60px; }
   h2, html[data-lang="en"] h2 { font-size: 43px; }
   .science { grid-template-columns: 37fr 58fr; }
   summary { grid-template-columns: 26px 1fr 20px; gap: 9px; padding-block: 20px; }
@@ -350,19 +345,20 @@ body:has(.viewer[open]) { overflow: hidden; }
   .hero { min-height: 655px; max-height: 850px; height: auto; }
   .intro { width: 59%; }
   .mast-inner { gap: 10px; }
-  .brand { font-size: 23px; gap: 9px; }
+  .brand { font-size: 26px; gap: 9px; }
   .brand img { width: 35px; }
   .mast-actions { font-size: 14px; gap: 16px; }
   .contact-top { display: none; }
   .hero-body { padding-top: 95px; }
-  h1 { font-size: 80px; }
-  html[data-lang="en"] h1 { font-size: 59px; }
+  h1, html[data-lang="en"] h1 { font-size: 46px; }
+  .kicker { font-size: 14px; }
+  html[data-lang="en"] .kicker { font-size: 13px; }
   .lead { font-size: 17px; }
   .gallery { gap: 12px; }
   .gallery-controls { gap: 8px; }
   .circle { width: 39px; height: 39px; }
   h2, html[data-lang="en"] h2 { font-size: 38px; }
-  .chapter, #research { padding-block: 62px; }
+  .chapter { padding-block: 62px; }
   .chapter-head { margin-bottom: 30px; }
   .text-link { font-size: 14px; }
   .eyebrow { font-size: 14px; margin-bottom: 15px; }
@@ -402,10 +398,10 @@ body:has(.viewer[open]) { overflow: hidden; }
   .slide { left: 50%; top: 0; width: 100%; height: clamp(330px, 49svh, 480px); object-position: 50% 48%; }
   .sky::after { background: linear-gradient(180deg, #07080ad1, transparent 30%, transparent 57%, #09090b 97%); height: clamp(330px, 49svh, 480px); }
   .intro { width: 100%; }
-  h1, html[data-lang="en"] h1 { font-size: 60px; margin-block: 11px 8px; line-height: 1.08; }
-  .kicker { font-size: 13px; }
+  h1 { font-size: 40px; margin-block: 11px 8px; }
+  html[data-lang="en"] h1 { font-size: 39px; }
+  .kicker strong { font-size: 20px; }
   .kicker::before, .eyebrow::before { width: 25px; }
-  .position, html[data-lang="en"] .position { font-size: 16px; }
   .lead { font-size: 16px; line-height: 1.68; margin-top: 12px; }
   .actions { margin-top: 23px; }
   .button { font-size: 15px; min-height: 48px; padding: 0 18px; gap: 9px; }
@@ -446,12 +442,11 @@ body:has(.viewer[open]) { overflow: hidden; }
   .contact-row { margin-bottom: 47px; }
 }
 @media (max-width: 410px) {
-  .brand { font-size: 21px; }
+  .brand { font-size: 24px; }
   .mast-actions { gap: 12px; }
   .hero-body { padding-top: clamp(249px, 39svh, 340px); }
   .gallery { top: calc(clamp(249px, 39svh, 340px) - 59px); }
   .slide, .sky::after { height: clamp(302px, 46svh, 407px); }
-  h1, html[data-lang="en"] h1 { font-size: 53px; }
   .button { font-size: 14px; padding: 0 13px; gap: 7px; }
   .links { gap: 12px 14px; }
   .paper-link small { display: block; margin: 2px 0 0; }
@@ -465,9 +460,9 @@ body:has(.viewer[open]) { overflow: hidden; }
   .button { padding: 0 8px; font-size: 13px; gap: 5px; }
   .button i { width: 15px; height: 15px; }
   .actions { gap: 7px; }
-  .brand { font-size: 18px; }
+  .brand { font-size: 21px; }
   .brand img { width: 30px; }
-  h1, html[data-lang="en"] h1 { font-size: 47px; }
+  h1, html[data-lang="en"] h1 { font-size: 36px; }
   .modes button { font-size: 12px; }
 }
 #projects { scroll-margin-top: 32px; }
@@ -530,7 +525,7 @@ body:has(.viewer[open]) { overflow: hidden; }
   html[data-lang="en"] .paths a { font-size: 12px; }
 }
 @media (max-width: 360px) {
-  .kicker { font-size: 12px; }
+  html[data-lang="en"] .kicker { font-size: 12px; }
   .kicker::before { display: none; }
 }
 @media (max-width: 650px) and (max-height: 735px) {
@@ -547,20 +542,18 @@ body:has(.viewer[open]) { overflow: hidden; }
   .hero { min-height: 570px; height: 86svh; }
   .hero-body { padding: 85px 0 14px; }
   .hero-foot { padding-bottom: 25px; }
-  #research { padding-top: 54px; }
 }
 @media (min-width: 651px) and (max-height: 665px) {
   .hero { min-height: 540px; }
   .hero-body { padding: 78px 0 14px; }
   .actions { margin-top: 20px; }
-  h1, html[data-lang="en"] h1 { font-size: 64px; margin-block: 12px; }
+  h1 { margin-block: 12px; }
   .lead { margin-top: 10px; font-size: 17px; }
   .hero-foot { padding-bottom: 20px; }
 }
 @media (max-width: 500px) and (max-height: 610px) {
   .lead, html[data-lang="en"] .lead { line-height: 1.5; font-size: 15px; }
   .hero-foot { padding: 12px 0 15px; }
-  h1, html[data-lang="en"] h1 { font-size: 44px; }
   .button { min-height: 43px; }
 }
 @media (max-height: 460px) and (orientation: landscape) {
