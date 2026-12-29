@@ -351,6 +351,118 @@
   const slideDetails = all(".slide-info");
   let slide = 0;
   let currentPhoto;
+
+  const cover = slides[0];
+  const starlight = one(".starlight");
+  // [x, y, ray length, optional tint]. Bind tint to the point before clipping so it
+  // stays the same in both languages. Image coordinates use the 1280 x 863 M82 crop.
+  const imageStars = [
+    [965, 534, 44, "ice"], [283, 199, 20], [164, 655, 21, "ice"], [884, 194, 17],
+    [253, 705, 12, "ice"], [1009, 716, 17], [415, 51, 14, "ice"], [1064, 599, 12],
+    [122, 311, 14], [823, 756, 13, "coral"], [852, 130, 11, "coral"], [1155, 562, 24, "ice"],
+    [124, 76, 12], [855, 672, 15], [1175, 180, 17, "ice"], [335, 663, 13],
+    [968, 186, 10], [477, 803, 12], [320, 134, 11, "gold"], [387, 754, 9, "gold"]
+  ];
+  // x/y percentages of the dark space; the narrow layout begins below the image.
+  const wideStars = [
+    [4.2, 30, 17, "ice"], [36.4, 56, 15, "coral"], [19, 90, 13], [31, 13, 14],
+    [2.3, 62, 11], [41.8, 39, 18, "ice"], [7.2, 88, 10, "coral"], [37, 76, 12, "coral"],
+    [13, 14, 9, "gold"], [5.4, 51, 10, "ice"], [30, 94, 17, "ice"], [37.6, 26, 13, "coral"],
+    [3.1, 79, 16, "gold"], [24.5, 9, 12], [34.9, 49, 10, "gold"], [46.3, 87, 14, "gold"],
+    [2, 18, 9], [11.9, 96, 11], [40, 65, 13, "ice"], [24.4, 84.7, 9],
+    [28, 51, 12], [6, 43, 13], [33, 68, 9]
+  ];
+  const narrowStars = [
+    [92, 14, 15, "ice"], [3, 27, 10], [89, 64, 13, "coral"], [2.8, 76, 11],
+    [79, 44, 15], [95, 85, 11, "gold"], [60, 97, 10, "ice"], [92, 32, 9, "gold"],
+    [3, 55, 8], [83, 81, 11, "ice"], [23, 96, 9], [76, 19, 10, "gold"],
+    [95, 47, 9, "ice"], [4, 93, 9], [64, 9, 13, "gold"], [95, 72, 12, "coral"], [45, 95, 11]
+  ];
+  let coverVisible = false;
+  function updateStarlight() {
+    if (!starlight) return;
+    starlight.hidden = !coverVisible || document.hidden || slide !== 0 || dialog.open || !cover.naturalWidth;
+    if (starlight.hidden) return;
+
+    // Match the image's object-fit: cover crop, including the mobile focal point.
+    const frame = cover.getBoundingClientRect();
+    const sky = cover.parentElement.getBoundingClientRect();
+    const scale = Math.max(frame.width / cover.naturalWidth, frame.height / cover.naturalHeight);
+    const width = cover.naturalWidth * scale;
+    const height = cover.naturalHeight * scale;
+    const [x, y] = getComputedStyle(cover).objectPosition.split(" ").map(v => parseFloat(v) / 100);
+    const left = frame.left - sky.left + (frame.width - width) * x;
+    const top = frame.top - sky.top + (frame.height - height) * y;
+    // Compare with the fixed header at the top of the page, even on a scrolled reload.
+    const foreground = all(".brand, #navigation a, .mast-actions > *, .kicker, .actions a, .gallery .gallery-controls, .readout")
+      .flatMap(el => {
+        const offset = mast.contains(el) ? 0 : sky.top;
+        return Array.from(el.getClientRects(), r => ({
+          left: r.left, right: r.right, top: r.top - offset, bottom: r.bottom - offset
+        }));
+      });
+    // Actual line boxes leave room beside short lines in either language.
+    const range = document.createRange();
+    const text = document.createTreeWalker(one(".intro"), NodeFilter.SHOW_TEXT);
+    while (text.nextNode()) {
+      if (!text.currentNode.textContent.trim()) continue;
+      range.selectNodeContents(text.currentNode);
+      for (const r of range.getClientRects()) {
+        foreground.push({left: r.left, right: r.right, top: r.top - sky.top, bottom: r.bottom - sky.top});
+      }
+    }
+    const mobile = matchMedia("(max-width: 650px)").matches;
+    const introTop = mobile ? one(".intro").getBoundingClientRect().top - sky.top : 0;
+    const points = [];
+    const separation = mobile ? 35 : 58;
+    function place(px, py, length, tint = "pearl") {
+      length = mobile ? Math.min(28, length * 1.35) : Math.min(52, length * 1.65);
+      const gap = length / 2 + (mobile ? 3 : 7);
+      if (px < gap || px > sky.width - gap || py < gap || py > sky.height - gap) return;
+      if (foreground.some(r => px > r.left - gap && px < r.right + gap && py > r.top - gap && py < r.bottom + gap)) return;
+      if (points.some(p => Math.hypot(px - p.x, py - p.y) < separation)) return;
+      points.push({x: px, y: py, length, tint});
+    }
+    for (const [u, v, length, tint] of imageStars) {
+      place(left + width * (u + .5) / 1280, top + height * (v + .5) / 863, length, tint);
+    }
+    const imageCount = points.length;
+    const marginHeight = sky.height - introTop;
+    for (const [u, v, length, tint] of mobile ? narrowStars : wideStars) {
+      place(sky.width * u / 100, introTop + marginHeight * v / 100, length, tint);
+    }
+
+    // Four staggered phases per group keep several points visible at any instant.
+    while (starlight.childElementCount < points.length) starlight.append(document.createElement("i"));
+    Array.from(starlight.children).forEach((star, i) => {
+      star.hidden = i >= points.length;
+      if (star.hidden) return;
+      const point = points[i];
+      const n = i < imageCount ? i : i - imageCount;
+      const group = Math.floor(n / 4) + (i < imageCount ? 0 : 1);
+      const period = [4.2, 3.4, 4.7, 3.8, 4.4, 3.1][group % 6];
+      star.dataset.tint = point.tint;
+      star.style.left = point.x + "px";
+      star.style.top = point.y + "px";
+      star.style.setProperty("--length", point.length + "px");
+      star.style.setProperty("--period", period + "s");
+      star.style.setProperty("--delay", -period * ((.32 + group * .17 + n * .25) % 1) + "s");
+    });
+  }
+  if (starlight && "ResizeObserver" in window && "IntersectionObserver" in window) {
+    const resize = new ResizeObserver(updateStarlight);
+    resize.observe(cover);
+    resize.observe(cover.parentElement);
+    cover.addEventListener("load", updateStarlight);
+    document.addEventListener("languagechange", updateStarlight);
+    new IntersectionObserver(([entry]) => {
+      coverVisible = entry.isIntersecting;
+      updateStarlight();
+    }).observe(cover.parentElement);
+    document.addEventListener("visibilitychange", updateStarlight);
+    dialog.addEventListener("close", updateStarlight);
+  }
+
   function showSlide(index) {
     slide = (index + slides.length) % slides.length;
     slides.forEach((image, i) => {
@@ -358,6 +470,7 @@
       image.setAttribute("aria-hidden", String(i !== slide));
       slideDetails[i].hidden = i !== slide;
     });
+    updateStarlight();
   }
   function zoom(on) {
     imagePane.classList.toggle("zoomed", on);
@@ -462,6 +575,7 @@
       zoom(false);
     }
     if (!dialog.open) dialog.showModal();
+    updateStarlight();
   }
   function advance(delta) {
     if (dialog.open) {
