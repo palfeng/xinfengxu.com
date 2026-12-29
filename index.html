@@ -55,18 +55,24 @@
       <div class="wrap hero-foot">
         <div class="gallery" role="group" aria-label="观测影像" data-en-label="Observation gallery">
           <div class="readout" aria-live="polite" aria-atomic="true">
-            <button type="button" class="gallery-title" data-photo="0">
-              <strong><span data-zh>M82 · 雪茄星系</span><span data-en>M82 · Cigar Galaxy</span><i data-icon="Expand" aria-hidden="true"></i></strong>
-              <span>Webb + Hubble</span>
-            </button>
-            <button type="button" class="gallery-title" data-photo="1" hidden>
-              <strong><span data-zh>M82 · 星系中心</span><span data-en>M82 · Starburst core</span><i data-icon="Expand" aria-hidden="true"></i></strong>
-              <span>Webb / NIRCam</span>
-            </button>
-            <button type="button" class="gallery-title" data-photo="2" hidden>
-              <strong><span data-zh>SMACS 0723 · 韦伯深场</span><span data-en>SMACS 0723 · Deep field</span><i data-icon="Expand" aria-hidden="true"></i></strong>
-              <span>Webb / NIRCam</span>
-            </button>
+            <div class="slide-info">
+              <button type="button" class="gallery-title" data-photo="0">
+                <strong><span data-zh>M82 · 雪茄星系</span><span data-en>M82 · Cigar Galaxy</span><i data-icon="Expand" aria-hidden="true"></i></strong>
+              </button>
+              <div>Webb + Hubble · <a href="https://esawebb.org/images/weic2612a/"><span data-zh>图源</span><span data-en>Credits</span> <i data-icon="ArrowUpRight" aria-hidden="true"></i></a></div>
+            </div>
+            <div class="slide-info" hidden>
+              <button type="button" class="gallery-title" data-photo="1">
+                <strong><span data-zh>M82 · 星系中心</span><span data-en>M82 · Starburst core</span><i data-icon="Expand" aria-hidden="true"></i></strong>
+              </button>
+              <div>Webb / NIRCam · <a href="https://esawebb.org/images/weic2410b/"><span data-zh>图源</span><span data-en>Credits</span> <i data-icon="ArrowUpRight" aria-hidden="true"></i></a></div>
+            </div>
+            <div class="slide-info" hidden>
+              <button type="button" class="gallery-title" data-photo="2">
+                <strong><span data-zh>SMACS 0723 · 韦伯深场</span><span data-en>SMACS 0723 · Deep field</span><i data-icon="Expand" aria-hidden="true"></i></strong>
+              </button>
+              <div>Webb / NIRCam · <a href="https://esawebb.org/images/weic2209a/"><span data-zh>图源</span><span data-en>Credits</span> <i data-icon="ArrowUpRight" aria-hidden="true"></i></a></div>
+            </div>
           </div>
           <div class="gallery-controls">
             <button class="circle prev" aria-label="上一张图" data-en-label="Previous image" type="button"><i data-icon="ArrowLeft" aria-hidden="true"></i></button>
@@ -91,9 +97,12 @@
               <button class="open-photo" type="button" data-photo="1" aria-label="查看 M82 中心大图" data-en-label="Enlarge the M82 core"><img src="assets/images/m82-core.webp" loading="lazy" width="1280" height="1272" alt="M82 星系中心" data-en-alt="Starburst in M82"><span><i data-icon="Expand" aria-hidden="true"></i></span></button>
               <figcaption><b><span data-zh>M82 中心 · 近红外</span><span data-en>M82 core · Near infrared</span></b><a href="https://esawebb.org/images/weic2410b/">NASA, ESA, CSA, STScI, A. Bolatto (UMD)</a></figcaption>
             </figure>
-            <figure class="scene" hidden>
-              <button class="open-photo" type="button" data-figure="mg" aria-label="放大 Mg II 光谱" data-en-label="Enlarge the Mg II spectra"><img src="assets/images/mgii.webp" loading="lazy" alt="来自近邻星系的 Mg II 双线光谱" data-en-alt="Mg II doublet spectra of nearby galaxies"><span><i data-icon="Expand" aria-hidden="true"></i></span></button>
-              <figcaption><b><span data-zh>镁离子在星系光谱中的印记</span><span data-en>The imprint of ionized magnesium</span></b><a href="https://doi.org/10.3847/1538-4357/aca89a">Xu et al. 2023 · ApJ 943, 94</a></figcaption>
+            <figure class="scene escape" hidden>
+              <button class="open-photo" type="button" data-figure="escape" aria-label="放大电离光子逃逸示意图" data-en-label="Enlarge the diagram of ionizing photons escaping"><img src="assets/images/lyc-escape.webp" loading="lazy" width="2130" height="1598" alt="中央的年轻星团发出电离光子，黄色波浪箭头穿过红褐色气体云之间的空隙。" data-en-alt="Yellow wavy arrows trace ionizing photons from the central young star cluster through gaps between reddish gas clouds."><span><i data-icon="Expand" aria-hidden="true"></i></span></button>
+              <figcaption>
+                <b><span data-zh>从中央的星团出发，沿着黄色波浪箭头，就能看到光子怎样穿过红褐色气体云之间的空隙。</span><span data-en>Follow the yellow wavy arrows from the central star cluster through the gaps between the reddish gas clouds.</span></b>
+                <div><a href="https://doi.org/10.3847/1538-4357/acf75c">Pascale et al. (2023) · Fig. 1</a><span><span data-zh>亦见</span><span data-en>Also in</span> <a href="https://arxiv.org/pdf/2507.01312#page=4">Xu et al. (2025) · HWO Fig. 2</a></span></div>
+              </figcaption>
             </figure>
             <figure class="scene" hidden>
               <button class="open-photo" type="button" data-photo="2" aria-label="查看引力透镜弧" data-en-label="Enlarge the lensing arcs"><img src="assets/images/smacs-0723.webp" loading="lazy" width="1280" height="1306" alt="SMACS 0723 的引力透镜弧" data-en-alt="Lensing arcs in SMACS 0723"><span><i data-icon="Expand" aria-hidden="true"></i></span></button>
@@ -110,11 +119,14 @@
               </div>
             </details>
             <details>
-              <summary><span>02</span><h3><span data-zh>什么样的星系能让电离光子逃逸？</span><span data-en>Where can ionizing light escape?</span></h3><i data-icon="Plus" aria-hidden="true"></i></summary>
+              <summary><span>02</span><h3><span data-zh>什么样的星系能让电离光子逃逸？</span><span data-en>Which galaxies let ionizing photons escape?</span></h3><i data-icon="Plus" aria-hidden="true"></i></summary>
               <div>
-                <p><span data-zh>年轻恒星发出的高能紫外光，能把氢原子里的电子打出来。早期宇宙中，只有先穿过星系自身的气体，这些光子才可能电离星系之间的氢。</span><span data-en>Ultraviolet photons from young stars can strip electrons from hydrogen. To reionize the early Universe, those photons first had to make it out of their own galaxies.</span></p>
-                <p><span data-zh>很难直接数出遥远星系有多少这样的光子逃了出来。我们先研究了 34 个近邻星系，发现电离光子逃逸较强的星系，往往也有更显著的镁离子发射线。这给了我们一条可以在更远处寻找的线索。</span><span data-en>We studied 34 nearby galaxies. The strongest leakers tended to have stronger emission from singly ionized magnesium (Mg II). This gives us a clue to look for where the escaping radiation itself is hard to see.</span></p>
-                <div class="links"><a href="https://doi.org/10.3847/1538-4357/aca89a">Xu et al. 2023 <i data-icon="ArrowUpRight" aria-hidden="true"></i></a></div>
+                <p><span data-zh>年轻星团里，炽热的大质量恒星发出高能紫外光。当一个光子把电子从氢原子里打出来时，它自己也被吸收了。沿着气体稀薄的方向，有些光子能穿过星际介质，逃出星系，电离星系之间的氢。</span><span data-en>Hot, massive stars in the central cluster emit ultraviolet photons energetic enough to knock electrons off hydrogen atoms. Each time that happens, a photon is absorbed. Where the gas between stars is thin, some photons can escape the galaxy and ionize hydrogen beyond it.</span></p>
+                <p><span data-zh>怎样在遥远的宇宙中找到这样的星系？我们从 34 个近邻星系中得到了一条线索：电离光子逃逸比例高的星系，往往也有更强的镁离子（Mg II）发射线。</span><span data-en>How could we spot these galaxies in the distant Universe? In 34 nearby galaxies we found a clue: those that let a larger fraction of ionizing photons escape tended to have stronger emission lines from singly ionized magnesium (Mg II).</span></p>
+                <div class="links">
+                  <button type="button" data-figure="mg"><span data-zh>看 Mg II 光谱</span><span data-en>Mg II spectra</span> <i data-icon="Expand" aria-hidden="true"></i></button>
+                  <a href="https://doi.org/10.3847/1538-4357/aca89a">Xu et al. (2023) · Fig. 1 <i data-icon="ArrowUpRight" aria-hidden="true"></i></a>
+                </div>
               </div>
             </details>
             <details>
@@ -129,8 +141,8 @@
         </div>
         <div class="programs">
           <h3><span data-zh>我主持的望远镜项目</span><span data-en>Telescope programs I lead</span></h3>
-          <a href="https://www.stsci.edu/jwst/phase2-public/5293.pdf"><b>JWST <span>GO 5293</span> <i data-icon="ArrowUpRight" aria-hidden="true"></i></b><span><span data-zh>在红移约为 6 的星系中，同时寻找风的发射和吸收信号。</span><span data-en>Looking for winds in emission and absorption in a galaxy at redshift six.</span></span></a>
-          <a href="https://www.stsci.edu/hst-program-info/program/?program=17042"><b>HST <span>AR 17042</span> <i data-icon="ArrowUpRight" aria-hidden="true"></i></b><span><span data-zh>利用哈勃存档光谱，检验发射线与吸收线是否来自同一股风。</span><span data-en>Testing whether absorption and emission trace the same gas with archival Hubble spectra.</span></span></a>
+          <div><b>JWST</b><p><span data-zh>用韦布空间望远镜研究早期宇宙中的星系风。</span><span data-en>I study galactic winds in the early Universe with the James Webb Space Telescope.</span></p></div>
+          <div><b>HST</b><p><span data-zh>从哈勃空间望远镜的档案观测中，追踪近邻星系里的气体流动。</span><span data-en>I use archival Hubble Space Telescope observations to trace the flow of gas in nearby galaxies.</span></p></div>
         </div>
       </div>
     </section>
@@ -159,19 +171,25 @@
                 <button type="button" data-reveal="50" aria-pressed="true"><i data-icon="Columns2" aria-hidden="true"></i><span data-zh>对照</span><span data-en>Compare</span></button>
                 <button type="button" data-reveal="0" aria-pressed="false">Webb + Hubble</button>
               </div>
-              <figcaption class="photo-credit"><a href="https://esawebb.org/images/weic2612b/">Webb</a> / <a href="https://esawebb.org/images/weic2612a/">Webb + Hubble</a> · NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester). Image processing: A. Pagan (STScI). <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+              <figcaption class="photo-credit">
+                <dl class="bands">
+                  <div><dt><a href="https://esawebb.org/images/weic2612b/">Webb</a></dt><dd><span data-zh>NIRCam 近红外：1.15、2.00、3.35 和 4.44 μm</span><span data-en>NIRCam near-infrared: 1.15, 2.00, 3.35 and 4.44 μm</span></dd></div>
+                  <div><dt><a href="https://esawebb.org/images/weic2612a/">Webb + Hubble</a></dt><dd><span data-zh>在这四个波段上叠加哈勃 ACS 的 658 nm 可见光观测。</span><span data-en>The same four bands plus visible light at 658 nm from Hubble’s ACS.</span></dd></div>
+                </dl>
+                NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester). Image processing: A. Pagan (STScI). <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+              </figcaption>
             </figure>
             <div class="notes">
               <h3><span data-zh>星盘外面，亮起来的是什么？</span><span data-en>What lights up beyond the disk?</span></h3>
               <p><span data-zh>看星系中心的上方。韦布的近红外图里，细小的尘埃颗粒勾出橙红色的丝状结构。加入哈勃的数据后，靠近星盘的地方又出现了一束束金黄色的亮丝，描绘出被电离的气体。</span><span data-en>Look just above the bright center. In Webb’s infrared view, tiny dust grains trace orange filaments. With Hubble’s data added, yellow strands of ionized gas stand out close to the disk.</span></p>
-              <p><span data-zh>这是同一个星系在不同波段的样子。颜色代表不同的光，不能把两幅图当成风在移动的前后两帧。</span><span data-en>The colors represent different kinds of light. These are two views of M82, not a time sequence of a wind in motion.</span></p>
+              <p><span data-zh>这是同一个星系在不同波段的样子。不同的颜色代表不同波长的光。</span><span data-en>Both views show M82. The colors represent different wavelengths of light.</span></p>
               <div class="field-id"><span data-zh>视场</span><span data-en>Field of view</span> &nbsp; 9.48′ × 6.39′</div>
             </div>
           </div>
           <div class="measurement">
             <h3><span data-zh>风越吹越稀，带走的气体也越少吗？</span><span data-en>Does thinner gas mean a weaker wind?</span></h3>
             <div>
-              <p><span data-zh>我们用昴星团望远镜的观测研究了 M82 的暖电离气体。从距中心约 0.5 到 2.2 千秒差距，电子密度从每立方厘米约 200 个降到约 40 个。可是，每年穿过不同半径的气体总质量，在测量误差范围内却变化不大。一个量描述局部有多密，另一个量要把整股风算进去。</span><span data-en>We used Subaru observations of M82’s warm ionized gas. From about 0.5 to 2.2 kiloparsecs, the electron density fell from roughly 200 to 40 per cubic centimeter. Yet within the uncertainties, about as much mass passed through each radius per year. One measurement describes local density; the other counts gas moving through the whole flow.</span></p>
+              <p><span data-zh>我们用Subaru 望远镜的观测研究了 M82 的暖电离气体。从距中心约 0.5 到 2.2 千秒差距，电子密度从每立方厘米约 200 个降到约 40 个。可是，每年穿过不同半径的气体总质量，在测量误差范围内却变化不大。一个量描述局部有多密，另一个量要把整股风算进去。</span><span data-en>We used the Subaru Telescope to study warm ionized gas in M82. From about 0.5 to 2.2 kiloparsecs, the electron density fell from roughly 200 to 40 per cubic centimeter. Yet within the uncertainties, about as much mass passed through each radius per year. One measurement describes local density; the other counts gas moving through the whole flow.</span></p>
               <div class="links">
                 <button type="button" data-figure="density"><span data-zh>电子密度 · 图 2</span><span data-en>Density · Fig. 2</span> <i data-icon="Expand" aria-hidden="true"></i></button>
                 <button type="button" data-figure="flow"><span data-zh>流出率 · 图 4</span><span data-en>Outflow rates · Fig. 4</span> <i data-icon="Expand" aria-hidden="true"></i></button>
@@ -207,7 +225,7 @@
                 <button type="button" id="align"><i data-icon="MoveHorizontal" aria-hidden="true"></i> <span data-zh>对齐</span><span data-en>Align</span></button>
                 <button type="button" id="restart" aria-label="恢复原始位置" data-en-label="Reset shift"><i data-icon="RotateCcw" aria-hidden="true"></i></button>
               </div>
-              <figcaption class="photo-credit"><span data-zh>速度中心取自</span><span data-en>Centroids from</span> <a href="https://doi.org/10.3847/1538-4365/ab4bcb">Xu et al. (2020) · ApJS 247, 40 · Table 1</a><span data-zh>。图中仅标出中心位置，不代表完整谱线。</span><span data-en>. Positions only, not line profiles.</span></figcaption>
+              <figcaption class="photo-credit"><span data-zh>吸收线的中心速度取自</span><span data-en>Absorption-line centroids from</span> <a href="https://doi.org/10.3847/1538-4365/ab4bcb">Xu et al. (2020) · ApJS 247, 40 · Table 1</a><span data-zh>。</span><span data-en>.</span></figcaption>
             </figure>
             <div class="notes">
               <h3><span data-zh>两次观测，同一股风</span><span data-en>Two observations of one wind</span></h3>
@@ -242,7 +260,10 @@
         </div>
         <div class="work-grid">
           <article>
-            <p class="byline">Caroline J. Baccus <span>CIERA · REACH</span></p>
+            <div class="byline">
+              <img loading="lazy" src="assets/images/caroline-baccus.webp" width="400" height="400" alt="">
+              <p>Caroline J. Baccus <span data-zh>纽约大学本科生</span><span data-en>Undergraduate student, New York University</span></p>
+            </div>
             <h4><span data-zh>怎样从八万个星系中找到活跃的黑洞？</span><span data-en>How do you find active black holes among 80,000 galaxies?</span></h4>
             <p><span data-zh>黑洞吞噬物质时，周围高速运动的气体能把发射线拉宽。Caroline 从 REACH 项目中的一个想法出发，在韦布光谱里寻找这样的信号。论文收录的 227 个宽线活动星系核中，有 148 个此前未被识别。</span><span data-en>Fast-moving gas near a feeding black hole can broaden an emission line. Starting with an idea from CIERA’s REACH program, Caroline looked for those lines in Webb spectra. The paper reports 227 broad-line active galactic nuclei, 148 newly identified.</span></p>
             <figure>
@@ -253,7 +274,10 @@
             <a class="follow" href="https://ciera.northwestern.edu/programs/reach/"><span data-zh>项目起点：CIERA 的高中生科研计划</span><span data-en>Project origins: CIERA’s REACH program</span> <i data-icon="ArrowUpRight" aria-hidden="true"></i></a>
           </article>
           <article>
-            <p class="byline">Tiffany Liou <span><span data-zh>美国西北大学 · 硕士</span><span data-en>Northwestern · MS</span></span></p>
+            <div class="byline">
+              <img loading="lazy" src="assets/images/tiffany-liou.webp" width="386" height="442" alt="">
+              <p>Tiffany Liou <span data-zh>高中教师 · 美国西北大学硕士</span><span data-en>High school teacher · MS, Northwestern University</span></p>
+            </div>
             <h4><span data-zh>恒星形成最旺盛的年代，星系风吹得更快吗？</span><span data-en>Were winds faster at the peak of cosmic star formation?</span></h4>
             <p><span data-zh>天文学家把这段时期叫作「宇宙正午」。Tiffany 比较了 387 个星系，其中 98 个来自凯克望远镜对这一时期的观测。在恒星质量相近的情况下，那时暖电离气体的平均最大流速可达近邻星系的三倍。</span><span data-en>Astronomers call that peak “cosmic noon.” Tiffany compared 387 galaxies, including 98 from that era observed with Keck. At fixed stellar mass, the average maximum speed of warm ionized winds at cosmic noon reached up to three times the local value.</span></p>
             <figure>
@@ -267,15 +291,29 @@
         <div class="reuse"><span data-zh>图表节选自上述论文，原作许可：</span><span data-en>Figures excerpted from the papers above under </span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div>
         <div id="join" class="join">
           <h3><span data-zh>我们可以一起研究什么？</span><span data-en>What could we explore together?</span></h3>
-          <div>
-            <p><span data-zh>同样是谱线变宽，怎么分辨气体是在黑洞附近绕转，还是正被吹出星系？如果你更喜欢看图像，我们也可以借助引力透镜，寻找遥远星系中正在诞生的星团。</span><span data-en>When a spectral line broadens, how can we tell whether gas is orbiting a black hole or flowing out of a galaxy? If you prefer images, we could use gravitational lenses to look for young star clusters in distant galaxies.</span></p>
-            <p><span data-zh>如果你是本科生，没学过天文也没关系。欢迎带着一张让你好奇的图，或是一个还没想明白的问题来找我。我们可以一起想想，什么样的观测能帮你找到答案。</span><span data-en>If you’re an undergraduate, you don’t need a background in astronomy. Send me a figure that caught your eye or a question you’re still puzzling over. We can work out together what observations might help answer it.</span></p>
-            <p><span data-zh>如果你在考虑研究生或博士后阶段的研究，欢迎介绍一下你做过的工作、想尝试的观测方法，或者最想追问的星系演化问题。</span><span data-en>If you’re considering graduate or postdoctoral research, I’d love to hear about your previous work, an observing technique you’d like to try, or a question in galaxy evolution you want to pursue.</span></p>
-            <div class="links">
-              <a href="mailto:xinfeng.xu@zju.edu.cn?subject=Undergraduate%20research"><i data-icon="Mail" aria-hidden="true"></i> <span data-zh>本科科研</span><span data-en>Undergraduate research</span></a>
-              <a href="mailto:xinfeng.xu@zju.edu.cn?subject=Graduate%20research"><i data-icon="Mail" aria-hidden="true"></i> <span data-zh>研究生</span><span data-en>Graduate study</span></a>
-              <a href="mailto:xinfeng.xu@zju.edu.cn?subject=Postdoctoral%20research"><i data-icon="Mail" aria-hidden="true"></i> <span data-zh>博士后</span><span data-en>Postdoctoral research</span></a>
-            </div>
+          <div class="directions">
+            <article>
+              <p class="stage"><span data-zh>本科生</span><span data-en>Undergraduate</span></p>
+              <h4><span data-zh><span>星系风的亮丝里，</span><span>尘埃和气体重合吗？</span></span><span data-en>Do dust and gas trace the same filaments in a galactic wind?</span></h4>
+              <p><span data-zh>没学过天文也可以从 M82 开始。我们把韦布和哈勃的公开观测图像对齐，沿着垂直于亮丝的方向画出两条亮度曲线，看看尘埃和电离气体在哪里最亮。</span><span data-en>New to astronomy? Start with M82. We can align public Webb and Hubble data, plot two brightness profiles across a filament and measure how far apart the peaks in dust and ionized gas emission are.</span></p>
+            </article>
+            <article>
+              <p class="stage"><span data-zh>硕士生</span><span data-en>Master’s</span></p>
+              <h4><span data-zh><span>是什么让谱线变宽，</span><span>黑洞还是星系风？</span></span><span data-en>Does a broad line reveal a black hole or a galactic wind?</span></h4>
+              <p><span data-zh>沿着 Caroline 和 Tiffany 的研究，你可以自己选取一组星系，拟合氢和氧的发射线，比较它们的宽度和速度偏移，再检验光谱分辨率会怎样影响判断。</span><span data-en>Bring Caroline’s and Tiffany’s questions together. Select a sample of galaxies, fit hydrogen and oxygen lines, compare their widths and velocity shifts, then test how spectral resolution affects your interpretation.</span></p>
+            </article>
+            <article>
+              <p class="stage"><span data-zh>博士生</span><span data-en>PhD</span></p>
+              <h4><span data-zh><span>年轻星团怎样让</span><span>电离光子逃出星系？</span></span><span data-en>How do young star clusters open paths for ionizing light?</span></h4>
+              <p><span data-zh>光子在星团刚诞生时最容易逃逸，还是要等到第一批超新星爆发之后？你可以提出自己的物理解释，设计观测，用星团的年龄、周围气体的运动和紫外光谱来检验它。</span><span data-en>Is escape easiest at birth or after the first supernovae? Develop your own hypothesis and design observations to test it, combining star cluster ages, the motions of surrounding gas and ultraviolet spectra.</span></p>
+            </article>
+          </div>
+          <p class="invitation"><span data-zh>也欢迎带着你自己的问题来找我。你最想用望远镜弄明白什么？</span><span data-en>Your own questions are welcome, too. What would you most like to find out with a telescope?</span></p>
+          <div class="links">
+            <a href="mailto:xinfeng.xu@zju.edu.cn?subject=Undergraduate%20research"><i data-icon="Mail" aria-hidden="true"></i> <span data-zh>本科科研</span><span data-en>Undergraduate research</span></a>
+            <a href="mailto:xinfeng.xu@zju.edu.cn?subject=Master%27s%20research"><i data-icon="Mail" aria-hidden="true"></i> <span data-zh>硕士研究</span><span data-en>Master’s research</span></a>
+            <a href="mailto:xinfeng.xu@zju.edu.cn?subject=PhD%20research"><i data-icon="Mail" aria-hidden="true"></i> <span data-zh>博士研究</span><span data-en>PhD research</span></a>
+            <a href="mailto:xinfeng.xu@zju.edu.cn?subject=Postdoctoral%20research"><i data-icon="Mail" aria-hidden="true"></i> <span data-zh>博士后</span><span data-en>Postdoctoral research</span></a>
           </div>
         </div>
         <div class="course" id="course">
@@ -362,10 +400,11 @@
         <div class="email"><a href="mailto:xinfeng.xu@zju.edu.cn">xinfeng.xu@zju.edu.cn <i data-icon="ArrowUpRight" aria-hidden="true"></i></a><button type="button" aria-label="复制邮箱" data-en-label="Copy email address" id="copy"><i data-icon="Copy" aria-hidden="true"></i></button><span id="status" role="status"></span></div>
       </div>
       <div class="credits">
-        <h3><span data-zh>观测图像署名</span><span data-en>Image credits</span></h3>
+        <h3><span data-zh>天文图像与示意图</span><span data-en>Astronomy image credits</span></h3>
         <p><a href="https://esawebb.org/images/weic2612a/">M82 · Webb + Hubble</a> / <a href="https://esawebb.org/images/weic2612b/">Webb</a> · NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester). Image processing: A. Pagan (STScI).</p>
         <p><a href="https://esawebb.org/images/weic2410b/"><span data-zh>M82 中心</span><span data-en>M82 core</span></a> · NASA, ESA, CSA, STScI, A. Bolatto (UMD) &nbsp; / &nbsp; <a href="https://esawebb.org/images/weic2209a/">SMACS 0723</a> · NASA, ESA, CSA, and STScI</p>
-        <p><span data-zh>图像按版面裁切、压缩，均采用 </span><span data-en>Images resized, compressed and cropped for display. </span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span data-zh> 许可。</span><span data-en>.</span></p>
+        <p><span data-zh>电离光子逃逸示意图</span><span data-en>Ionizing photon escape diagram</span> · <a href="https://doi.org/10.3847/1538-4357/acf75c">Pascale, Dai, McKee &amp; Tsang (2023), ApJ 957, 77 · Fig. 1</a> · <a href="https://arxiv.org/pdf/2507.01312#page=4">Xu et al. (2025) · HWO Fig. 2</a></p>
+        <p><span data-zh>以上天文图像与示意图按版面缩放、裁切或压缩，原图许可：</span><span data-en>The astronomical images and diagram listed above have been resized, cropped or compressed for display. Original license: </span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       </div>
       <div class="end"><span>© 2026 Xinfeng Xu</span><span><span data-zh>浙江大学天文研究所 · 中国杭州</span><span data-en>Institute of Astronomy · Zhejiang University · Hangzhou, China</span></span><a href="#home"><span data-zh>回到顶部</span><span data-en>Back to top</span> <i data-icon="ArrowUp" aria-hidden="true"></i></a></div>
     </div>
