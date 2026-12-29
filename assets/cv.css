@@ -7,7 +7,8 @@
 .cv-intro { justify-content: space-between; }
 .cv h1, html[data-lang="en"] .cv h1 { font-size: 57px; margin: 0 0 10px; color: var(--ink); }
 .cv-contact { display: grid; gap: 6px; font-size: 15px; }
-.cv main a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.cv main a:hover, .cv .write-mail:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.cv .write-mail { min-height: 0; justify-self: start; color: var(--accent); }
 .cv-interests { margin-block: 22px 36px; color: var(--accent); }
 .cv h2, html[data-lang="en"] .cv h2 { padding-top: 22px; border-top: 1px solid var(--rule); font-size: 26px; margin-bottom: 18px; }
 .cv dl { margin: 0 0 26px; font: 16px/1.55 var(--sans); }
@@ -23,7 +24,8 @@
   .cv header .cv-inner > * { gap: 6px; }
   .cv-intro { display: grid; }
   .cv h1, html[data-lang="en"] .cv h1 { font-size: 42px; }
-  .cv-contact { gap: 0; }
+  .cv-contact { gap: 6px; }
+  .cv .write-mail { min-height: 40px; }
   .cv dl div { display: block; margin: 0 0 18px; }
   .cv dt { font-size: 14px; color: var(--accent); margin-bottom: 4px; }
   .cv .links { gap: 14px; }
@@ -31,7 +33,7 @@
 @page { size: A4; margin: 14mm 16mm; }
 @media print {
   .cv { background: white; color: #111; font-size: 10pt; line-height: 1.3; }
-  .cv header, .cv i, .cv .links { display: none; }
+  .cv header, .cv .write-mail, .cv i, .cv .links { display: none; }
   .cv main { width: 100%; padding: 0; }
   .cv h1, html[data-lang="en"] .cv h1 { font-size: 27pt; margin-bottom: 3mm; }
   .cv .cv-contact { font-size: 9pt; }
