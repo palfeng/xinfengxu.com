@@ -1,0 +1,42 @@
+.cv-inner { width: min(90%, 960px); margin-inline: auto; }
+.cv header .cv-inner, .cv header .cv-inner > *, .cv-intro { display: flex; align-items: center; gap: 10px; }
+.cv header .cv-inner { min-height: 68px; font-size: 15px; gap: 24px; }
+.cv header a { margin-right: auto; }
+.cv header .cv-inner > :hover { color: var(--peach); }
+.cv main { padding-block: 56px 80px; }
+.cv-intro { justify-content: space-between; }
+.cv h1, html[data-lang="en"] .cv h1 { font-size: 57px; margin: 0 0 10px; color: var(--ink); }
+.cv-contact { display: grid; gap: 6px; font-size: 15px; }
+.cv main a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.cv-interests { margin-block: 22px 36px; color: var(--accent); }
+.cv h2, html[data-lang="en"] .cv h2 { padding-top: 22px; border-top: 1px solid var(--rule); font-size: 26px; margin-bottom: 18px; }
+.cv dl { margin: 0 0 26px; font: 16px/1.55 var(--sans); }
+.cv dl div { display: grid; grid-template-columns: 145px 1fr; gap: 12px; margin-bottom: 11px; }
+.cv dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+.cv dd { margin: 0; }
+.cv dd i { color: var(--accent); width: 15px; }
+.cv dd em { font-family: var(--serif); color: var(--accent); }
+.cv .links { border-top: 1px solid var(--rule); padding-top: 25px; }
+@media screen and (max-width: 660px) {
+  .cv main { padding-top: 38px; }
+  .cv header .cv-inner { gap: 15px; }
+  .cv header .cv-inner > * { gap: 6px; }
+  .cv-intro { display: grid; }
+  .cv h1, html[data-lang="en"] .cv h1 { font-size: 42px; }
+  .cv-contact { gap: 0; }
+  .cv dl div { display: block; margin: 0 0 18px; }
+  .cv dt { font-size: 14px; color: var(--accent); margin-bottom: 4px; }
+  .cv .links { gap: 14px; }
+}
+@page { size: A4; margin: 14mm 16mm; }
+@media print {
+  .cv { background: white; color: #111; font-size: 10pt; line-height: 1.3; }
+  .cv header, .cv i, .cv .links { display: none; }
+  .cv main { width: 100%; padding: 0; }
+  .cv h1, html[data-lang="en"] .cv h1 { font-size: 27pt; margin-bottom: 3mm; }
+  .cv .cv-contact { font-size: 9pt; }
+  .cv-interests { font-size: 9pt; margin: 4mm 0 5mm; }
+  .cv h2, html[data-lang="en"] .cv h2 { font-size: 14pt; padding-top: 3mm; margin: 0 0 3mm; break-after: avoid; }
+  .cv dl { margin-bottom: 4mm; font: 9.5pt/1.35 var(--sans); }
+  .cv dl div { grid-template-columns: 26mm 1fr; gap: 3mm; margin-bottom: 1.8mm; break-inside: avoid; }
+}
