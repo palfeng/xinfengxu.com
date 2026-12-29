@@ -29,7 +29,7 @@
   one(".lang").addEventListener("click", () => {
     // Preserve the part being read, even when translations above it wrap differently.
     const focusLine = Math.min(innerHeight * .28, 155);
-    const anchors = all("section[id], .questions details, .programs, .lab-grid, .measurement, #course, #projects, .work-grid article, #join, .tools, #contact");
+    const anchors = all("section[id], .questions details, .programs, .lab-grid, .measurement, #course, #projects, .work-grid article, #join, .directions article, .tools, #contact");
     const anchor = anchors.reverse().find(node => {
       const rect = node.getBoundingClientRect();
       return rect.height > 0 && rect.top <= focusLine && rect.bottom >= 0;
@@ -235,16 +235,16 @@
   const m82paper = "Xu, Heckman, Yoshida, Henry & Ohyama (2023). What Are the Radial Distributions of Density, Outflow Rates, and Cloud Structures in the M82 Wind? ApJ 956, 142.";
   const collection = [
     ["m82-2560", "M82 · 雪茄星系", "M82 · The Cigar Galaxy",
-      "星系盘中的年轻恒星呈蓝白色。黄、橙两色的丝状结构分别描绘电离气体和尘埃。",
-      "The blue-white disk is flanked by filaments of ionized gas in yellow and dust in orange.",
+      "星盘两侧，黄色的亮丝勾勒出电离气体，橙色的亮丝勾勒出尘埃。韦布 NIRCam：1.15、2.00、3.35、4.44 μm；哈勃 ACS：658 nm。",
+      "Filaments of ionized gas (yellow) and dust (orange) flank the disk. Webb NIRCam: 1.15, 2.00, 3.35 and 4.44 μm. Hubble ACS: 658 nm.",
       m82source, "weic2612a"],
     ["m82-core", "M82 · 催生星系风的地方", "M82 · Where the wind begins",
-      "在这张韦布近红外特写里，多环芳烃的辐射呈红色，勾勒出星系中心的风。",
-      "In this near-infrared close-up, red emission from polycyclic aromatic hydrocarbons traces the wind in the heart of M82.",
+      "红色的多环芳烃辐射勾勒出星系中心的风。韦布 NIRCam：1.64、2.50、3.35 μm。",
+      "Red emission from polycyclic aromatic hydrocarbons traces the wind in the heart of M82. Webb NIRCam: 1.64, 2.50 and 3.35 μm.",
       "NASA, ESA, CSA, STScI, A. Bolatto (UMD)", "weic2410b"],
     ["smacs-0723", "SMACS 0723 · 韦伯深场", "SMACS 0723 · Webb’s First Deep Field",
-      "前景星系团的引力扭曲了背景星系的像。留意星系团周围的细长光弧。",
-      "Look for thin arcs around the cluster. The gravity of the foreground cluster distorts the images of galaxies behind it.",
+      "前景星系团的引力把背景星系的像拉成细长的弧。韦布 NIRCam：0.90、1.50、2.00、2.77、3.56、4.44 μm。",
+      "The cluster’s gravity stretches the images of background galaxies into thin arcs. Webb NIRCam: 0.90, 1.50, 2.00, 2.77, 3.56 and 4.44 μm.",
       "NASA, ESA, CSA, and STScI", "weic2209a"]
   ];
   const charts = {
@@ -253,9 +253,13 @@
       "Distance increases to the right. Gray symbols are measurements and downward arrows are upper limits. Red shows the binned profile; the blue dashed line is a power-law fit.",
       m82paper + " Fig. 2.", "acfa71"],
     flow: ["flow", "M82 · 流出率", "M82 · Outflow rates",
-      "右上图黑线是暖电离气体的质量流出率，读左轴；蓝线是修正投影后的速度，读右轴。两条曲线并不代表两种不同的气体。",
+      "右上图的两条曲线都描述暖电离气体。黑线是质量流出率，读左轴；蓝线是修正投影后的速度，读右轴。",
       "In the top-right panel, read mass outflow rate in black on the left axis and deprojected velocity in blue on the right. Both describe the warm ionized gas.",
       m82paper + " Fig. 4.", "acfa71"],
+    escape: ["lyc-escape", "电离光子如何逃出星系？", "How does ionizing light escape?",
+      "从中央的年轻星团向外看：红褐色的气体云之间有空隙。黄色波浪箭头代表逃逸的电离光子，橙色箭头代表星团风。",
+      "Start at the young cluster in the middle. Yellow wavy arrows show ionizing photons escaping between the reddish clouds. Orange arrows trace the cluster wind.",
+      "Pascale, Dai, McKee & Tsang (2023). ApJ 957, 77. Fig. 1.", "acf75c"],
     mg: ["mgii", "Mg II · 两条谱线", "Mg II · A pair of lines",
       "每个小图是一个星系。蓝色与红色虚线分别标出镁离子 2796 和 2803 埃两条谱线的零速度位置。",
       "One galaxy per panel. Blue and red dashed lines mark zero velocity for the Mg II lines at 2796 and 2803 angstroms.",
@@ -274,6 +278,7 @@
   const imagePane = one(".view-image");
   const zoomButton = one(".zoom");
   const slides = all(".slide");
+  const slideDetails = all(".slide-info");
   let slide = 0;
   let currentPhoto;
   function showSlide(index) {
@@ -281,7 +286,7 @@
     slides.forEach((image, i) => {
       image.classList.toggle("shown", i === slide);
       image.setAttribute("aria-hidden", String(i !== slide));
-      all(".gallery-title")[i].hidden = i !== slide;
+      slideDetails[i].hidden = i !== slide;
     });
   }
   function zoom(on) {
@@ -311,8 +316,8 @@
     liou: {
       left: ["Q2343-BX418：氧和氢的两条线都有较宽的翼。红线包含了蓝色宽成分，比橙色单高斯拟合得更好。",
         "Q2343-BX418: Both oxygen and hydrogen lines have wings. Adding the blue broad component improves the total fit (red) over a single Gaussian (orange)."],
-      right: ["Q1009-BX146：单、双高斯拟合效果相近。这里没能确认外流，不等于星系中一定没有风。",
-        "Q1009-BX146: A single Gaussian fits about as well as a pair. Not detecting an outflow does not rule out a wind."]
+      right: ["Q1009-BX146：单、双高斯拟合效果相近，这里的光谱没有给出明确的外流信号。",
+        "Q1009-BX146: A single Gaussian fits about as well as a pair. The spectrum shows no clear outflow signature."]
     }
   };
   let studentKey;
@@ -350,8 +355,11 @@
       creditLink("https://esawebb.org/images/" + source + "/", "ESA/Webb");
     one(".view-bottom small").replaceChildren(credit + " ", ref, " · ",
       creditLink("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"));
+    if (key === "escape") {
+      one(".view-bottom small").append(" · ", creditLink("https://arxiv.org/pdf/2507.01312#page=4", "Xu et al. (2025), HWO Fig. 2"));
+    }
     one(".gallery-controls", dialog).hidden = chart;
-    imagePane.classList.toggle("chart", chart);
+    imagePane.classList.toggle("chart", chart && key !== "escape");
     zoom(false);
     if (!dialog.open) dialog.showModal();
   }
